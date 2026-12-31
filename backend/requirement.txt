@@ -1,0 +1,25 @@
+Functional Requirements
+1:- user can register
+2:- user can create and manage warehouse
+3:- user can upload rate card, invoice of month, Orders Export (CSV) of that month 
+4:- user can generate audit report
+5:- user can donwload audit report
+6:- System extracts pricing rules from contracts
+7:- Users can review and confirm extracted rules
+8:- System identifies and proposes column mappings
+9:- Users can review and save mapping templates
+10:- System executes five deterministic audit checks
+11:- Users can view discrepancies and SKU costs
+12:- Users can generate dispute evidence
+13:- Users can track dispute status
+
+
+Non-Functional Requirements
+1:- Performance	    Audit execution time	    Under 2 minutes for an agreed file size
+2:- Reliability	    Duplicate upload            protection	Same invoice must not create duplicate audit results
+3:- Security	    Tenant isolation	        One company cannot access another company's data
+4:- Scalability	    Concurrent processing	    Multiple customers can run audits simultaneously
+5:- Accuracy	    Financial calculations	    Decimal arithmetic, not floating-point approximations
+6:- Availability	Application availability	Initial target of 99.9%
+7:- Maintainability	Audit rules	                New rules can be added independently
+8:- Observability	Processing visibility	    Every audit has a traceable status and error reason

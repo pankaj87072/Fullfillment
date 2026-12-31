@@ -1,0 +1,10 @@
+import type { CheckType, Currency, DisputeStatus } from '../types';
+export const money = (value: number, currency: Currency = 'USD') => new Intl.NumberFormat(currency === 'GBP' ? 'en-GB' : 'en-US', { style: 'currency', currency }).format(value);
+export const sumMoney = (values: number[]) => values.reduce((total, v) => total + Math.round(v * 100), 0) / 100;
+export const period = (value: string) => /^\d{4}-\d{2}$/.test(value) ? new Date(`${value}-02T12:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : value;
+export const date = (value: string) => new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+export const CHECK_LABELS: Record<CheckType, string> = { duplicate_billing: 'Duplicate billing', ghost_order: 'Ghost / cancelled order', pick_pack_variance: 'Pick & pack variance', unapproved_fee: 'Unapproved fee', weight_box_outlier: 'Weight / box outlier' };
+export const CHECK_COLORS: Record<CheckType, string> = { duplicate_billing: '#6366f1', ghost_order: '#a78bfa', pick_pack_variance: '#f0b15b', unapproved_fee: '#f18a94', weight_box_outlier: '#64b4ad' };
+export const STATUS_LABELS: Record<DisputeStatus, string> = { draft: 'Draft', sent: 'Sent to 3PL', credited: 'Credited' };
+export const checkLabel = (type: CheckType) => CHECK_LABELS[type] ?? type;
+export const checkColor = (type: CheckType) => CHECK_COLORS[type] ?? '#64748b';
